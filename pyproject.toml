@@ -1,6 +1,6 @@
 [project]
 name = "pycomposefile"
-version = "0.0.1a1"
+version = "0.0.32"
 description = "Structured deserialization of Docker Compose files."
 readme = "README.md"
 authors = [
