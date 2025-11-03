@@ -1,4 +1,4 @@
-from pycomposefile.compose_element import ComposeElement
+from ..compose_element import ComposeElement
 
 
 class Models(ComposeElement):

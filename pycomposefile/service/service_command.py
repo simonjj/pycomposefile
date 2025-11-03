@@ -1,5 +1,5 @@
 import re
-from pycomposefile.compose_element import ComposeStringOrListElement
+from ..compose_element import ComposeStringOrListElement
 
 
 class Command(ComposeStringOrListElement):

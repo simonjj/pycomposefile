@@ -1,1 +1,1 @@
-from pycomposefile.service.service import Service
+from .service import Service

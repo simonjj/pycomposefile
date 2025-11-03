@@ -1,30 +1,36 @@
 from decimal import Decimal
 
 
-from pycomposefile.service.service_misc import (Expose,
+from .service_misc import (Expose,
                                                 DependsOn,
                                                 StorageOpt,
                                                 Ulimits)
-from pycomposefile.service.service_blkio_config import BlkioConfig
-from pycomposefile.service.service_build import Build
-from pycomposefile.service.service_deploy import Deploy
-from pycomposefile.service.service_credential_spec import CredentialSpec
-from pycomposefile.service.service_cap import Cap
-from pycomposefile.service.service_configs import (Configs, Secrets)
-from pycomposefile.service.service_command import Command
-from pycomposefile.service.service_environment import (Environment, EnvFile)
-from pycomposefile.service.service_healthcheck import HealthCheck
-from pycomposefile.service.service_logging import Logging
-from pycomposefile.service.service_networks import Networks
-from pycomposefile.service.service_ports import Ports
-from pycomposefile.service.service_volumes import Volumes
-from pycomposefile.compose_element import (ComposeElement,
+from .service_blkio_config import BlkioConfig
+from .service_build import Build
+from .service_deploy import Deploy
+from .service_credential_spec import CredentialSpec
+from .service_cap import Cap
+from .service_configs import (Configs, Secrets)
+from .service_command import Command
+from .service_environment import (Environment, EnvFile)
+from .service_healthcheck import HealthCheck
+from .service_logging import Logging
+from .service_networks import Networks
+from .service_ports import Ports
+from .service_volumes import Volumes
+from ..compose_element import (ComposeElement,
                                            ComposeListOrMapElement,
                                            ComposeByteValue,
                                            ComposeStringOrListElement)
 
 
 class Service(ComposeElement):
+    # Passthrough function for preserving dict structures without transformation
+    @staticmethod
+    def _passthrough_dict(value, key=None, compose_path=None):
+        """Return the value as-is without transformation"""
+        return value
+    
     element_keys = {
         "image": (str, ""),
         "build": (Build,
@@ -118,7 +124,9 @@ class Service(ComposeElement):
         "userns_mode": (str, "https://github.com/compose-spec/compose-spec/blob/master/spec.md#userns_mode"),
         "volumes": (Volumes, "https://github.com/compose-spec/compose-spec/blob/master/spec.md#volumes"),
         "volumes_from": (ComposeStringOrListElement, "https://github.com/compose-spec/compose-spec/blob/master/spec.md#volumes_from"),
-        "working_dir": (str, "https://github.com/compose-spec/compose-spec/blob/master/spec.md#working_dir")
+        "working_dir": (str, "https://github.com/compose-spec/compose-spec/blob/master/spec.md#working_dir"),
+        "models": (_passthrough_dict, "Azure Container Apps extension - model references with endpoint_var and model_var"),
+        "x-azure-deployment": (_passthrough_dict, "Azure Container Apps extension - deployment configuration")
 
     }
 

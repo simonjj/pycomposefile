@@ -1,6 +1,6 @@
-from pycomposefile.compose_element import ComposeElement, ComposeByteValue, ComposeStringOrListElement, ComposeListOrMapElement
-from pycomposefile.service.service_environment import Environment
-from pycomposefile.service.service_configs import Secrets
+from ..compose_element import ComposeElement, ComposeByteValue, ComposeStringOrListElement, ComposeListOrMapElement
+from .service_environment import Environment
+from .service_configs import Secrets
 
 
 class Build(ComposeElement):

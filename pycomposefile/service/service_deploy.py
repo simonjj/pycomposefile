@@ -1,7 +1,7 @@
 import re
 
 from decimal import Decimal
-from pycomposefile.compose_element import ComposeElement, ComposeListOrMapElement, ComposeByteValue
+from ..compose_element import ComposeElement, ComposeListOrMapElement, ComposeByteValue
 
 
 class ResourceDetails(ComposeElement):

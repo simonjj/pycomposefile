@@ -1,4 +1,4 @@
-from pycomposefile.compose_element import ComposeListOrMapElement, ComposeStringOrListElement, ComposeElement
+from ..compose_element import ComposeListOrMapElement, ComposeStringOrListElement, ComposeElement
 
 
 class Network(ComposeElement):

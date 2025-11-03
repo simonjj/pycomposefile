@@ -1,4 +1,4 @@
-from pycomposefile.compose_element import ComposeElement, ComposeListOrMapElement
+from ..compose_element import ComposeElement, ComposeListOrMapElement
 
 
 class Options(ComposeListOrMapElement):

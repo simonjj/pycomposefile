@@ -1,6 +1,6 @@
 from collections import OrderedDict
-from pycomposefile.service import Service
-from pycomposefile.secrets import Secrets
+from .service import Service
+from .secrets import Secrets
 
 
 class ComposeFile:

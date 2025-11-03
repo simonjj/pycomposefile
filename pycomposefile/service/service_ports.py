@@ -1,5 +1,5 @@
 import re
-from pycomposefile.compose_element import ComposeElement, ComposeStringOrListElement
+from ..compose_element import ComposeElement, ComposeStringOrListElement
 
 
 class Port(ComposeElement):
